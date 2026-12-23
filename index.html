@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dictate in your browser. Speech is transcribed on this device with NVIDIA Parakeet Unified."
+    />
+    <title>HandyWeb Dictation</title>
+    <script>
+      window.coi = {
+        shouldRegister: () => true,
+        coepCredentialless: () => true,
+        coepDegrade: () => true,
+        quiet: true,
+      };
+    </script>
+    <script src="%BASE_URL%coi-serviceworker.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Dictation</h1>
+        <p class="lede">
+          Click the microphone and speak. The transcript appears as you talk, and transcription runs on this device.
+        </p>
+      </header>
+
+      <section class="status-panel" aria-live="polite">
+        <div class="status-row">
+          <span id="status" class="status">Starting…</span>
+          <span id="backend" class="badge" hidden></span>
+        </div>
+        <div id="progress" class="progress" hidden>
+          <span id="progress-fill"></span>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="retry" class="text-button" type="button" hidden>Try loading the model again</button>
+      </section>
+
+      <section class="controls">
+        <button
+          id="mic"
+          class="mic-button"
+          type="button"
+          disabled
+          aria-pressed="false"
+          aria-label="Start recording"
+          title="Start recording"
+        >
+          <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+            <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" />
+            <path d="M12 17v4" />
+            <path d="M9 21h6" />
+          </svg>
+          <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+          </svg>
+        </button>
+        <p id="mic-hint" class="hint">Preparing the model…</p>
+        <div class="meter" aria-hidden="true">
+          <span id="level"></span>
+        </div>
+      </section>
+
+      <section class="transcript-panel">
+        <div class="transcript-header">
+          <h2>Transcript</h2>
+          <div class="actions">
+            <button id="copy" class="text-button" type="button" disabled>Copy</button>
+            <button id="clear" class="text-button" type="button" disabled>Clear</button>
+          </div>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite">
+          <span id="committed"></span><span id="provisional" class="provisional"></span><span id="placeholder" class="placeholder">Your transcript will appear here.</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Speech recognition uses
+        <a href="https://huggingface.co/nvidia/parakeet-unified-en-0.6b" rel="noopener noreferrer">nvidia/parakeet-unified-en-0.6b</a>,
+        licensed under the
+        <a href="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/" rel="noopener noreferrer">NVIDIA Open Model License</a>.
+        Audio stays in this browser.
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
